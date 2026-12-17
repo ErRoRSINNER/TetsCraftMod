@@ -183,7 +183,7 @@ public class TBlockCrafting {
                             entry -> entry
                                     .withItems(TItem.goddamm_ingot, 1),
                             120
-                    ),
+                    ).isUnlocked(true),
                     new Recipe(
                             "money_to_beeq",
                             entry -> entry
@@ -193,7 +193,7 @@ public class TBlockCrafting {
                             entry -> entry
                                     .withItems(TItem.beeq, 2),
                             50
-                    ).withCraftEffect(Fx.lightningCharge)
+                    ).withCraftEffect(Fx.lightningCharge).isUnlocked(true)
             );
 
             size = 3;
@@ -218,7 +218,7 @@ public class TBlockCrafting {
                                     .withItems(TItem.hyperalloy, 1),
                             400
                     ).withCraftEffect(new MultiEffect(Fx.mineImpactWave, Fx.neoplasiaSmoke, Fx.regenParticle))
-                            .withMaxEfficiency(9.99f),
+                            .withMaxEfficiency(9.99f).isUnlocked(true),
                     new Recipe(
                             "surge_alloy_from_cmt_recipe",
                             entry -> entry
@@ -230,7 +230,7 @@ public class TBlockCrafting {
                                     .withLiquids(Liquids.slag, 1.5f),
                             40
                     ).withCraftEffect(new MultiEffect(Fx.mineImpactWave, Fx.neoplasiaSmoke, Fx.regenParticle))
-                            .withMaxEfficiency(9.99f),
+                            .withMaxEfficiency(9.99f).isUnlocked(true),
                     new Recipe(
                             "nihonium_recipe",
                             entry -> entry
@@ -242,7 +242,7 @@ public class TBlockCrafting {
                                     .withLiquids(Liquids.neoplasm, 1f),
                             320
                     ).withCraftEffect(new MultiEffect(Fx.mineImpactWave, Fx.neoplasiaSmoke, Fx.regenParticle))
-                            .withMaxEfficiency(9.99f),
+                            .withMaxEfficiency(9.99f).isUnlocked(true),
                     new Recipe(
                             "nihonium_to_energy_recipe",
                             entry -> entry
@@ -254,7 +254,7 @@ public class TBlockCrafting {
                                     .withPower(49 * 60),
                             320 / 2.5f
                     ).withCraftEffect(new MultiEffect(Fx.mineImpactWave, Fx.neoplasiaSmoke, Fx.regenParticle))
-                            .withMaxEfficiency(9.99f),
+                            .withMaxEfficiency(9.99f).isUnlocked(true),
                     new Recipe(
                             "phase_thorium_to_energy_recipe",
                             entry -> entry
@@ -266,7 +266,7 @@ public class TBlockCrafting {
                                     .withPower(35 * 12),
                             60
                     ).withCraftEffect(new MultiEffect(Fx.mineImpactWave, Fx.neoplasiaSmoke, Fx.regenParticle))
-                            .withMaxEfficiency(9.99f)
+                            .withMaxEfficiency(9.99f).isUnlocked(true)
             );
 
             ambientSound = Sounds.loopPulse;

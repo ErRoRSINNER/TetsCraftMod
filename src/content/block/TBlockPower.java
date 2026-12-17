@@ -77,7 +77,7 @@ public class TBlockPower {
                                 entry -> entry
                                         .withPower(5.5f),
                                 90
-                        ).withCraftEffect(Fx.generatespark),
+                        ).withCraftEffect(Fx.generatespark).isUnlocked(true),
                         new Recipe("custom_sg_steam_recipe",
                                 entry -> entry
                                         .withItems(Items.coal, 1)
@@ -85,7 +85,7 @@ public class TBlockPower {
                                 entry -> entry
                                         .withLiquids(TLiquids.steam, 0.08f),
                                 60
-                        ).withCraftEffect(Fx.generatespark)
+                        ).withCraftEffect(Fx.generatespark).isUnlocked(true)
                 );
             }
         };
