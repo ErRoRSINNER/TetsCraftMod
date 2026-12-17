@@ -71,8 +71,8 @@ public class HeatNuclearReactor extends NuclearReactor {
             float fullness = (float)fuel / (float) HeatNuclearReactor.this.itemCapacity;
             this.productionEfficiency = fullness;
             if (fuel > 0 && this.enabled) {
-                this.heat += (fullness * HeatNuclearReactor.this.heating * Math.min(this.delta(), 4.0F)) / (float) (Math.min(1, Math.max(0.75, 1 - heat)));
-                if (this.timer(HeatNuclearReactor.this.timerFuel, (float) (HeatNuclearReactor.this.itemDuration * Math.min(1, Math.max(0.10, 1 - productionEfficiency * 2 - heat)) / this.timeScale))) {
+                this.heat += fullness * HeatNuclearReactor.this.heating * Math.min(this.delta(), 4.0F);
+                if (this.timer(HeatNuclearReactor.this.timerFuel, (float) (HeatNuclearReactor.this.itemDuration * Math.min(1, Math.max(0.10, Math.pow(1 - productionEfficiency, 2))) * Math.min(1, Math.max(0.2, 1 - heat)) / this.timeScale))) {
                     this.consume();
                 }
             } else {
@@ -81,7 +81,7 @@ public class HeatNuclearReactor extends NuclearReactor {
 
             //MODIFIED
             if (this.heat > 0.0F) {
-                this.heat -= (float) Math.max(0.004, Math.min(0.007, (0.95 - this.heat) * (0.95 - this.heat)));
+                this.heat -= (float) Math.max(0.002, Math.min(0.004, (0.95 - this.heat) * (0.95 - this.heat)));
             }
             if (this.heat <= 0 && fuel == 0){
                 this.heat = 0;
