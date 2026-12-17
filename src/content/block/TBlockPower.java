@@ -1,7 +1,7 @@
 package content.block;
 
 import arc.struct.EnumSet;
-import content.block.custom.CustomNuclearReactor;
+import content.block.custom.HeatNuclearReactor;
 import content.item.TItem;
 import content.liquids.TLiquids;
 import dev.jojofr.multicrafter.MultiCrafterBlock;
@@ -33,7 +33,7 @@ public class TBlockPower {
             tetsPowerNode, tetsPowerNodeLarge, tetsPowerTower, tantaliumPowerNode, tantaliumPowerNodeLarge;
 
     protected static void loadPower() {
-        custom_thorium_reactor = new CustomNuclearReactor("custom_thorium_reactor"){
+        custom_thorium_reactor = new HeatNuclearReactor("custom_thorium_reactor"){
             {
                 this.requirements(Category.power, ItemStack.with(new Object[]{Items.lead, 300, Items.silicon, 200, Items.graphite, 150, Items.thorium, 150, Items.metaglass, 50}));
                 this.ambientSound = Sounds.loopHum;
@@ -41,11 +41,11 @@ public class TBlockPower {
                 this.size = 3;
                 this.health = 700;
                 this.itemDuration = 360.0F;
-                this.heating = 0.02F;
                 this.explodeOnFull = true;
                 this.consumeItem(Items.thorium);
-                this.consumeLiquid(Liquids.cryofluid, this.heating / this.coolantPower).update(false);
-                this.outputLiquid = new LiquidStack(TLiquids.radioactive_waste, 0.05f);
+                this.outputLiquid = new LiquidStack(TLiquids.radioactive_waste, 0.2f);
+                this.heatOutputMult = 40f;
+                this.itemCapacity = 30;
             }
         } ;
         customSteamGenerator = new MultiCrafterBlock("custom_steam_generator") {
