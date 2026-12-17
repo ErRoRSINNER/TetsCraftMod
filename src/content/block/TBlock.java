@@ -206,8 +206,7 @@ public class TBlock {
         ((HeaterGenerator)Blocks.neoplasiaReactor).outputLiquid = new LiquidStack(TLiquids.radioactive_waste, 0.33333334F);
 
         //DISABLED
-        ((NuclearReactor)Blocks.thoriumReactor).powerProduction = 0;
-
-        //Blocks.steamGenerator.buildVisibility = BuildVisibility.editorOnly;
+        Blocks.thoriumReactor.buildVisibility = BuildVisibility.sandboxOnly;
+        Blocks.steamGenerator.buildVisibility = BuildVisibility.sandboxOnly;
     }
 }

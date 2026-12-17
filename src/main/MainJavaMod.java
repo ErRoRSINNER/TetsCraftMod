@@ -4,7 +4,7 @@ import arc.Core;
 import arc.Events;
 import arc.util.Log;
 import arc.util.Time;
-import content.block.custom.CustomNuclearReactor;
+import content.block.custom.HeatNuclearReactor;
 import content.block.custom.LiquidAccurateSolarCrafter;
 import content.block.custom.SolarHeatProducer;
 import content.block.TBlock;
@@ -38,7 +38,7 @@ public class MainJavaMod extends Mod{
     public void loadContent(){
         LiquidAccurateSolarCrafter.LiquidAccurateSolarCrafterBuild.create();
         SolarHeatProducer.SolarHeatProducerBuild.create();
-        CustomNuclearReactor.CustomNuclearReactorBuild.create();
+        HeatNuclearReactor.HeatNuclearReactorBuild.create();
 
         TLiquids.load();
         TItem.load();
